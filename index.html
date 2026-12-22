@@ -47,7 +47,7 @@
   .grid {
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0; margin: 0; padding: 0; list-style: none;
-    max-width: min(100%, calc((100vh - 372px) * 1.5));
+    max-width: min(100%, calc((100vh - 396px) * 1.5));
     border-left: 1px solid var(--rule);
   }
   .grid button {
@@ -63,7 +63,10 @@
 
   .acts { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 18px; margin-top: 10px; }
   .acts .hint { font-style: italic; font-size: 15.5px; color: var(--soft); }
-  .acts div { display: flex; gap: 16px; }
+  .acts .hint { flex-basis: 100%; }
+  .acts div { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  #plate { transition: box-shadow .8s; }
+  body.lean #plate { box-shadow: none; cursor: grab; }
   .acts button {
     appearance: none; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
@@ -104,13 +107,17 @@
       <p class="now" aria-live="off"><b id="fig">Fig. 1</b><span id="modes"></span><span id="hz"></span></p>
       <div class="grid" id="grid" role="group" aria-label="Figures"></div>
       <div class="acts">
-        <span class="hint">Press the plate: your finger makes a still point.</span>
+        <span class="hint" id="hint" aria-live="polite">Press the plate: your finger makes a still point.</span>
         <div>
           <button id="auto" hidden>Let it play</button>
+          <button id="view">Lean over it</button>
+          <button id="sing">Sing to it</button>
+          <button id="song">Play it a song</button>
           <button id="metal">Steel plate</button>
           <button id="sound" aria-pressed="false">Sound off</button>
         </div>
       </div>
+      <input type="file" id="file" accept="audio/*" hidden>
     </div>
   </section>
   <div class="plate-wrap">
@@ -118,6 +125,6 @@
     <p class="nogl">This plate needs WebGL 2.</p>
   </div>
 </main>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
